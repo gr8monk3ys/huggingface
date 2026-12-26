@@ -6,6 +6,9 @@ upload and uploading it were the same code, so `--dry-run` could not run
 without huggingface_hub installed even though the docs said it could.
 """
 
+import sys
+import types
+
 import pytest
 
 from conftest import load_local_module
@@ -147,3 +150,36 @@ def test_parquet_is_not_ignored():
 
     for keep in ("train.parquet", "test.parquet"):
         assert not any(fnmatch.fnmatch(keep, pat) for pat in publish.ARTIFACT_IGNORE)
+
+
+# --- creating a Space with the right SDK ----------------------------------
+def test_a_static_space_is_planned_as_static():
+    """The Hub refuses new Gradio Spaces on the free tier (402), so creating a
+    static one as `gradio` made it unpublishable for no reason."""
+    sdks = {u.folder.name: u.space_sdk for u in publish.plan(only="spaces").uploads}
+    assert sdks["ml-interview-space"] == "static"
+    assert sdks["model-selector-space"] == "static"
+    assert sdks["dataset-explorer-space"] == "static"
+    assert sdks["code-explainer-space"] == "gradio"
+
+
+def test_a_new_space_is_created_with_its_own_sdk(fake_repo, only_demo, monkeypatch):
+    (fake_repo / "demo-space" / "README.md").write_text("---\nsdk: static\n---\n")
+    hub = types.ModuleType("huggingface_hub")
+    errors = types.ModuleType("huggingface_hub.errors")
+    errors.HfHubHTTPError = RuntimeError
+    monkeypatch.setitem(sys.modules, "huggingface_hub", hub)
+    monkeypatch.setitem(sys.modules, "huggingface_hub.errors", errors)
+    created = []
+
+    class Api:
+        def repo_exists(self, **_):
+            return False
+
+        def create_repo(self, **kwargs):
+            created.append(kwargs)
+
+    assert publish.ensure_repo(Api(), publish.plan(fake_repo).uploads[0])
+    assert created == [
+        {"repo_id": "gr8monk3ys/demo", "repo_type": "space", "space_sdk": "static"}
+    ]

@@ -31,7 +31,9 @@ def parse_queries(text: str, max_queries: int) -> list[str]:
     """Extract clean search queries from an LLM response (one per line)."""
     queries = []
     for line in (text or "").splitlines():
-        cleaned = re.sub(r"^[\-\*\d\.\)\s\"']+", "", line).strip().strip("\"'")
+        # A list marker is a bullet, or a number with "." or ")" after it. The
+        # 3 in "3D object detection" belongs to the query.
+        cleaned = re.sub(r"^\s*(?:[-*]|\d+[.)](?!\d))\s*", "", line).strip(" \t\"'")
         if cleaned:
             queries.append(cleaned)
     return queries[:max_queries]

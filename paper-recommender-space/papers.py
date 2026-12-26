@@ -17,7 +17,7 @@ from typing import Optional
 
 import numpy as np
 
-DATASET_ID = os.environ.get("PAPERS_DATASET", "gr8monk3ys/cs-ml-academic-papers")
+DATASET_ID = os.environ.get("PAPERS_DATASET", "gr8monk3ys/academic-papers-dataset")
 MAX_PAPERS = int(os.environ.get("PAPERS_MAX", "2500"))
 
 FALLBACK_PAPERS = [

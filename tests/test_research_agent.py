@@ -20,6 +20,15 @@ def test_parse_queries_strips_bullets_and_caps():
     ]
 
 
+def test_parse_queries_keeps_numbers_that_belong_to_the_query():
+    text = "1. 3D object detection\n2D pose estimation\n2) 4-bit quantization"
+    assert agent.parse_queries(text, 5) == [
+        "3D object detection",
+        "2D pose estimation",
+        "4-bit quantization",
+    ]
+
+
 def test_plan_queries_falls_back_on_error():
     def boom(messages):
         raise RuntimeError("llm down")

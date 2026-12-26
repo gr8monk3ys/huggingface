@@ -5,11 +5,12 @@ look up config, build a prompt, generate. They share a test module so the
 divergences between them stay visible.
 """
 
+import ast
 import random
 
 import pytest
 
-from conftest import load_local_module
+from conftest import ROOT, load_local_module
 
 mixer = load_local_module("style_mixer_core", "style-mixer-space/core.py")
 illusion = load_local_module("illusion_core", "illusion-generator-space/core.py")
@@ -189,3 +190,24 @@ def test_random_illusion_stays_within_the_configured_choices():
         assert intensity in illusion.INTENSITY_LEVELS
         assert colour in illusion.COLOR_SCHEMES
         assert custom == ""
+
+
+# --- the example rows under each form -------------------------------------
+@pytest.mark.parametrize(
+    "space, core, subject_column",
+    [("style-mixer-space", mixer, 3), ("illusion-generator-space", illusion, 1)],
+)
+def test_example_subjects_are_dropdown_choices(space, core, subject_column):
+    """Gradio rejects a dropdown value outside its choices, so an example row
+    with any other subject loads and then errors on Generate."""
+    tree = ast.parse((ROOT / space / "app.py").read_text())
+    examples = next(
+        ast.literal_eval(node.value)
+        for node in tree.body
+        if isinstance(node, ast.Assign) and node.targets[0].id == "EXAMPLES"
+    )
+    for row in examples:
+        assert row[subject_column] in core.SUBJECTS, (
+            f"{space}: {row[subject_column]!r} is not in SUBJECTS; "
+            f"put it in the custom subject column instead"
+        )

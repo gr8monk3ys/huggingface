@@ -16,6 +16,7 @@ library absent, and the plan can be asserted on without a network.
 """
 
 import argparse
+import re
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -107,6 +108,7 @@ class Upload:
     files: tuple = ()
     artifacts: Optional[Path] = None
     artifacts_path_in_repo: str = ""
+    space_sdk: Optional[str] = None  # Spaces only
 
     @property
     def artifacts_missing(self) -> bool:
@@ -132,6 +134,13 @@ def project_files(folder: Path):
     return [
         p for p in sorted(folder.iterdir()) if p.is_file() and p.suffix in SCRIPT_EXTS
     ]
+
+
+def space_sdk(folder: Path) -> str:
+    """The `sdk:` a Space's card declares. The Hub needs it at creation time."""
+    card = folder / "README.md"
+    match = card.is_file() and re.search(r"^sdk:\s*(\w+)", card.read_text(), re.M)
+    return match.group(1) if match else "gradio"
 
 
 def published_folders() -> set:
@@ -182,6 +191,7 @@ def plan(root: Path = ROOT, only: Optional[str] = None) -> Plan:
             files=tuple(project_files(root / folder)),
             artifacts=(root / folder / artifacts) if artifacts else None,
             artifacts_path_in_repo=path_in_repo,
+            space_sdk=space_sdk(root / folder) if repo_type == "space" else None,
         )
         if not upload.files:
             result.warnings.append(f"{upload.repo_id}: no uploadable files at root")
@@ -234,7 +244,7 @@ def describe(plan_result: Plan, root: Path = ROOT) -> str:
     return "\n".join(lines)
 
 
-def ensure_repo(api, repo_id, repo_type) -> bool:
+def ensure_repo(api, upload: Upload) -> bool:
     """Make sure the repo exists. Returns False if it can't be used.
 
     Checks existence before attempting creation: ``create_repo`` still POSTs to
@@ -247,12 +257,13 @@ def ensure_repo(api, repo_id, repo_type) -> bool:
     """
     from huggingface_hub.errors import HfHubHTTPError
 
+    repo_id, repo_type = upload.repo_id, upload.repo_type
     if api.repo_exists(repo_id=repo_id, repo_type=repo_type):
         return True
 
     kwargs = {"repo_id": repo_id, "repo_type": repo_type}
     if repo_type == "space":
-        kwargs["space_sdk"] = "gradio"
+        kwargs["space_sdk"] = upload.space_sdk
     try:
         api.create_repo(**kwargs)
         print(f"  {repo_type}:{repo_id}  created")
@@ -267,7 +278,7 @@ def execute(api, upload: Upload) -> None:
     """Perform one planned Upload."""
     from huggingface_hub import CommitOperationAdd
 
-    if not ensure_repo(api, upload.repo_id, upload.repo_type):
+    if not ensure_repo(api, upload):
         return
 
     if upload.files:

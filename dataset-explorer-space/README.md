@@ -26,47 +26,45 @@ Explore any HuggingFace dataset instantly with statistics, visualizations, and s
 ### Instant Exploration
 - Enter any dataset ID from the HuggingFace Hub
 - See statistics, distributions, and samples immediately
-- Works with streaming for large datasets
+- Reads only the first 20, 50 or 100 rows, so large datasets open as fast as small ones
 
 ### Visual Statistics
 - Column types and null percentages
 - Value distributions for numeric columns
-- Category counts for text columns
-- Automatic visualization generation
+- Value counts for text columns with few distinct values
+- Charts drawn for up to four columns
 
 ### Quick Access
 Popular datasets available with one click:
-- `imdb` - Movie reviews sentiment
-- `squad` - Question answering
-- `ag_news` - News classification
-- `emotion` - Emotion detection
+- `stanfordnlp/imdb` - Movie reviews sentiment
+- `rajpurkar/squad` - Question answering
+- `fancyzhx/ag_news` - News classification
+- `dair-ai/emotion` - Emotion detection
 - And more!
 
 ## How to Use
 
-1. **Enter a dataset ID** (e.g., `imdb`, `squad`, `username/dataset-name`)
-2. **Optionally specify config** for multi-config datasets
-3. **Select split** (train/test/validation)
-4. **Click Explore** to analyze
+1. **Enter a dataset ID** as `owner/name` (e.g., `stanfordnlp/imdb`). The old short names such as `imdb` no longer resolve.
+2. **Pick a config and split** from the lists, which fill in once the ID is found
+3. **Click Explore** to analyze
 
 ## Example Datasets
 
 | Dataset | Description | Configs |
 |---------|-------------|---------|
-| `imdb` | Movie reviews | None |
-| `squad` | Question answering | None |
-| `glue` | NLU benchmark | mrpc, sst2, cola, etc. |
-| `wikitext` | Language modeling | wikitext-2-raw-v1, etc. |
-| `emotion` | Emotion classification | None |
+| `stanfordnlp/imdb` | Movie reviews | None |
+| `rajpurkar/squad` | Question answering | None |
+| `nyu-mll/glue` | NLU benchmark | mrpc, sst2, cola, etc. |
+| `Salesforce/wikitext` | Language modeling | wikitext-2-raw-v1, etc. |
+| `dair-ai/emotion` | Emotion classification | None |
 
 ## Technical Details
 
 | Component | Technology |
 |-----------|------------|
-| Web Framework | Gradio 5.31.0 |
-| Data Loading | HuggingFace Datasets |
-| Visualization | Matplotlib |
-| Data Processing | Pandas |
+| Page | Static HTML and JavaScript, no server |
+| Data Loading | HuggingFace datasets-server REST API |
+| Visualization | SVG drawn in the browser |
 
 ## Use Cases
 

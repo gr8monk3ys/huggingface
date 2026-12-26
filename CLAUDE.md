@@ -22,9 +22,9 @@ huggingface/
 ├── prompt-enhancer-space/     # Space: prompt rewriter via Mistral-7B (HF Inference API)
 ├── model-arena-space/         # Space: side-by-side LLM comparison + voting
 ├── ml-interview-space/        # Space: ML/DS interview drill (STATIC — index.html, no server)
-├── model-selector-space/      # Space: find HF models for a task (live Hub query + fallback)
+├── model-selector-space/      # Space: find HF models for a task (STATIC, live Hub query + fallback)
 # --- Generative & Data Exploration ---
-├── dataset-explorer-space/    # Space: visualize any HF dataset
+├── dataset-explorer-space/    # Space: visualize any HF dataset (STATIC)
 ├── illusion-generator-space/  # Space: optical-illusion image generator (FLUX.1-schnell)
 └── style-mixer-space/         # Space: blend two art styles into one image (FLUX.1-schnell)
 ```
@@ -32,9 +32,10 @@ huggingface/
 ## Conventions
 
 - **Spaces** use Gradio 5.31 (pinned `gradio>=5.31.0,<6.0.0`) with `app.py` as the entry point
-- **Exception:** `ml-interview-space` is a **static** Space (`sdk: static`, `index.html`, no
-  `requirements.txt`). Its data is local, so it needs no server — which means it is free, always
-  on, and unaffected by the Gradio/PRO gate. Prefer static for any Space that does not call a
+- **Exception:** `ml-interview-space`, `model-selector-space` and `dataset-explorer-space` are
+  **static** Spaces (`sdk: static`, `index.html`, no `requirements.txt`). Their data is local or
+  comes from public Hub APIs the browser can call, so they need no server — which means they are
+  free, always on, and unaffected by the Gradio/PRO gate. Prefer static for any Space that does not call a
   model; a sleeping Gradio Space serves nobody.
 - **LLM/image Spaces** call the HuggingFace Inference API via `huggingface_hub.InferenceClient` and need an `HF_TOKEN` secret set in Space Settings
 - **Models** use HuggingFace Transformers Trainer API with early stopping

@@ -30,7 +30,7 @@ An AI-powered tool that recommends relevant research papers based on your resear
 ## Features
 
 ### Semantic Paper Search
-Enter your research topic, abstract, or interests in natural language. The system finds the most semantically similar papers. The corpus is loaded **live from the published [CS/ML Academic Papers dataset](https://huggingface.co/datasets/gr8monk3ys/cs-ml-academic-papers)** (up to ~2,500 papers); if that dataset can't be reached, it falls back to a built-in set of ~20 landmark papers so the app always works.
+Enter your research topic, abstract, or interests in natural language. The system finds the most semantically similar papers. The corpus is loaded **live from the published [CS/ML Academic Papers dataset](https://huggingface.co/datasets/gr8monk3ys/academic-papers-dataset)** (up to ~2,500 papers); if that dataset can't be reached, it falls back to a built-in set of ~20 landmark papers so the app always works.
 
 ### Category Filtering
 Filter results by arXiv category:
@@ -70,11 +70,11 @@ Query Text ──> Sentence Transformer ──> Query Embedding
 | Web Framework | Gradio 5.31.0 |
 | Embedding Model | sentence-transformers/all-MiniLM-L6-v2 |
 | Similarity Search | NumPy cosine similarity (corpus is small; no ANN index needed) |
-| Dataset | `gr8monk3ys/cs-ml-academic-papers` (live, with built-in fallback) |
+| Dataset | `gr8monk3ys/academic-papers-dataset` (live, with built-in fallback) |
 
 ## Data Source
 
-Recommendations are drawn live from the [CS/ML Academic Papers Dataset](https://huggingface.co/datasets/gr8monk3ys/cs-ml-academic-papers) (up to ~2,500 recent papers across core arXiv categories). The dataset id can be overridden with the `PAPERS_DATASET` environment variable. If the dataset is unavailable at startup, the app uses a built-in set of ~20 landmark papers.
+Recommendations are drawn live from the [CS/ML Academic Papers Dataset](https://huggingface.co/datasets/gr8monk3ys/academic-papers-dataset) (up to ~2,500 recent papers across core arXiv categories). The dataset id can be overridden with the `PAPERS_DATASET` environment variable. If the dataset is unavailable at startup, the app uses a built-in set of ~20 landmark papers.
 
 ## License
 

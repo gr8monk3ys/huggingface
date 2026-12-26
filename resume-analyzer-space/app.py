@@ -332,7 +332,7 @@ def build_interface() -> gr.Blocks:
             "---\n"
             "Built by [Lorenzo Scaturchio](https://huggingface.co/gr8monk3ys) | "
             "Model: `sentence-transformers/all-MiniLM-L6-v2` | "
-            "[Source Code](https://huggingface.co/spaces/gr8monk3ys/resume-analyzer-space)"
+            "[Source Code](https://huggingface.co/spaces/gr8monk3ys/resume-analyzer)"
         )
 
     return demo

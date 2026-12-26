@@ -10,6 +10,7 @@ So this parses tasks.js as data (no JS execution) and checks it. Nothing here
 touches the network.
 """
 
+import ast
 import json
 import re
 from pathlib import Path
@@ -126,6 +127,33 @@ def test_every_task_has_a_code_template_with_a_substitution_point(task):
     tpl = DATA["codeTemplates"].get(task)
     assert tpl, f"{task} has no code template"
     assert "__MODEL__" in tpl, f"{task}'s template has no __MODEL__ placeholder"
+
+
+# Pipeline tasks these templates may use. transformers 5 dropped
+# question-answering, summarization and translation, and never had
+# text-to-image; checked against SUPPORTED_TASKS in 5.27.1.
+PIPELINE_TASKS = {
+    "automatic-speech-recognition",
+    "image-classification",
+    "object-detection",
+    "text-classification",
+    "text-generation",
+}
+
+
+@pytest.mark.parametrize("task", TASKS)
+def test_every_code_example_can_run_on_current_transformers(task):
+    """The page calls these ready to run, so a snippet that raises
+    "Unknown task" on its first line is the page's own bug."""
+    tpl = DATA["codeTemplates"][task]
+    code = tpl.removeprefix("```python\n").removesuffix("\n```")
+    ast.parse(code)
+    used = set(re.findall(r'pipeline\("([^"]+)"', code))
+    assert used <= PIPELINE_TASKS, (
+        f"{task}: {used - PIPELINE_TASKS} is not a transformers pipeline; "
+        f"load the model class instead"
+    )
+    assert "Your input here" not in code, f"{task}: say what the input is"
 
 
 def test_the_generic_template_also_substitutes():

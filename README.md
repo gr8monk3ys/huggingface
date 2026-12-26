@@ -1,6 +1,6 @@
 # HuggingFace ML Portfolio
 
-A collection of end-to-end machine learning projects published on the HuggingFace Hub, spanning NLP, computer vision, generative AI, and full-stack ML application development. The portfolio contains 16 projects: datasets, fine-tuned models, and interactive Gradio Spaces.
+A collection of end-to-end machine learning projects published on the HuggingFace Hub, spanning NLP, computer vision, generative AI, and full-stack ML application development. The portfolio contains 16 projects: datasets, fine-tuned models, and interactive Spaces (ten Gradio apps, three static pages).
 
 ## Projects
 
@@ -63,6 +63,9 @@ Each project is self-contained. Navigate into any subfolder and follow its speci
 cd <project-name>
 pip install -r requirements.txt
 python app.py
+
+# The static Spaces (ml-interview, model-selector, dataset-explorer) have no app.py
+python -m http.server --directory <project-name>
 
 # For models
 cd <project-name>

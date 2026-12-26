@@ -87,7 +87,7 @@ on a different date will produce a different corpus (see Limitations).
 ```python
 from datasets import load_dataset
 
-ds = load_dataset("gr8monk3ys/cs-ml-academic-papers")
+ds = load_dataset("gr8monk3ys/academic-papers-dataset")
 
 # Peek at the first training example
 print(ds["train"][0])
@@ -115,7 +115,7 @@ pip install -r requirements.txt
 python create_dataset.py
 
 # Optionally push to the HuggingFace Hub
-python create_dataset.py --push --hf-repo gr8monk3ys/cs-ml-academic-papers
+python create_dataset.py --push --hf-repo gr8monk3ys/academic-papers-dataset
 
 # Run exploratory data analysis and generate plots
 python explore_dataset.py
@@ -127,7 +127,7 @@ python explore_dataset.py
 |-------------------|--------------------------------------|----------------------------------------|
 | `--per-category`  | `500`                                | Papers to fetch per arXiv category     |
 | `--push`          | off                                  | Push dataset to HuggingFace Hub        |
-| `--hf-repo`       | `gr8monk3ys/cs-ml-academic-papers`   | Hub repository ID                      |
+| `--hf-repo`       | `gr8monk3ys/academic-papers-dataset`   | Hub repository ID                      |
 | `--output-dir`    | `./data`                             | Local output directory                 |
 | `--verbose`       | off                                  | Enable debug logging                   |
 
@@ -168,7 +168,7 @@ If you use this dataset in your work, please cite it as:
   title        = {{CS/ML Academic Papers Dataset}},
   year         = {2024},
   publisher    = {HuggingFace},
-  howpublished = {\url{https://huggingface.co/datasets/gr8monk3ys/cs-ml-academic-papers}},
+  howpublished = {\url{https://huggingface.co/datasets/gr8monk3ys/academic-papers-dataset}},
 }
 ```
 

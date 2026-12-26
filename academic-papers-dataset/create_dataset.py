@@ -12,7 +12,7 @@ Usage
     python create_dataset.py
 
     # Fetch papers and push to the HuggingFace Hub
-    python create_dataset.py --push --hf-repo gr8monk3ys/cs-ml-academic-papers
+    python create_dataset.py --push --hf-repo gr8monk3ys/academic-papers-dataset
 
     # Customise the number of papers per category
     python create_dataset.py --per-category 1000
@@ -261,8 +261,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--hf-repo",
         type=str,
-        default="gr8monk3ys/cs-ml-academic-papers",
-        help="HuggingFace Hub repo ID (default: gr8monk3ys/cs-ml-academic-papers).",
+        default="gr8monk3ys/academic-papers-dataset",
+        help="HuggingFace Hub repo ID (default: gr8monk3ys/academic-papers-dataset).",
     )
     parser.add_argument(
         "--output-dir",

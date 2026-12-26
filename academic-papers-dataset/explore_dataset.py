@@ -14,7 +14,7 @@ Usage
     python explore_dataset.py
 
     # Load from the HuggingFace Hub instead
-    python explore_dataset.py --from-hub gr8monk3ys/cs-ml-academic-papers
+    python explore_dataset.py --from-hub gr8monk3ys/academic-papers-dataset
 
     # Customise the output directory for plots
     python explore_dataset.py --plots-dir ./plots

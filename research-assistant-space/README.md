@@ -28,7 +28,7 @@ datasets:
 
 Ask a research question and get a concise, **cited** answer grounded in real
 papers. This Space ties the portfolio together: it reuses the
-[CS/ML Academic Papers dataset](https://huggingface.co/datasets/gr8monk3ys/cs-ml-academic-papers),
+[CS/ML Academic Papers dataset](https://huggingface.co/datasets/gr8monk3ys/academic-papers-dataset),
 the MiniLM embedding model, and the shared HuggingFace Inference helper.
 
 ## How it works (the agent loop)
@@ -58,8 +58,8 @@ Question ──> LLM planner ──> search queries
 |-----------|------------|
 | Web framework | Gradio 5.31.0 |
 | Embeddings | sentence-transformers/all-MiniLM-L6-v2 |
-| Corpus | `gr8monk3ys/cs-ml-academic-papers` (live, with built-in fallback) |
-| Generation | `mistralai/Mistral-7B-Instruct-v0.3` via HF Inference API |
+| Corpus | `gr8monk3ys/academic-papers-dataset` (live, with built-in fallback) |
+| Generation | `mistralai/Mistral-7B-Instruct-v0.2` via HF Inference API |
 
 The pure logic (query planning, retrieval, synthesis orchestration) lives in
 `agent.py` / `retrieval.py` with injectable LLM and embedding functions, so it

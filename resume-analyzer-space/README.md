@@ -85,8 +85,8 @@ Job Description  ────┘
 
 ```bash
 # Clone the repository
-git clone https://huggingface.co/spaces/gr8monk3ys/resume-analyzer-space
-cd resume-analyzer-space
+git clone https://huggingface.co/spaces/gr8monk3ys/resume-analyzer
+cd resume-analyzer
 
 # Install dependencies
 pip install -r requirements.txt
@@ -100,8 +100,9 @@ The app will be available at `http://localhost:7860`.
 ## Project Structure
 
 ```
-resume-analyzer-space/
-├── app.py              # Application source (Gradio interface + analysis logic)
+resume-analyzer/
+├── app.py              # Gradio interface and the similarity model
+├── core.py             # Analysis logic: keywords, sections, scoring, suggestions
 ├── requirements.txt    # Python dependencies
 └── README.md           # This file (includes HF Space metadata)
 ```

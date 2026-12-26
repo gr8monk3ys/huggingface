@@ -1,6 +1,6 @@
 # HuggingFace ML Portfolio
 
-A collection of end-to-end machine learning projects published on the HuggingFace Hub, spanning NLP, computer vision, generative AI, and full-stack ML application development. The portfolio contains 16 projects: datasets, fine-tuned models, and interactive Spaces (ten Gradio apps, three static pages).
+16 machine learning projects published on the HuggingFace Hub: one dataset, two fine-tuned models and 13 Spaces (ten Gradio apps, three static pages).
 
 ## Projects
 

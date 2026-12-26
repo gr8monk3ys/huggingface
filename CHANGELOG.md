@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.2.1](https://github.com/gr8monk3ys/huggingface/compare/v0.2.0...v0.2.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* point every project at the Hub repos and libraries that exist ([#39](https://github.com/gr8monk3ys/huggingface/issues/39)) ([0ddd013](https://github.com/gr8monk3ys/huggingface/commit/0ddd013feb727ffdfad3881512d5a17bc3ce3951))
+
+
+### Documentation
+
+* open the readme with what is in the repo ([#41](https://github.com/gr8monk3ys/huggingface/issues/41)) ([e388a99](https://github.com/gr8monk3ys/huggingface/commit/e388a99addcb049dd2d7f0c8b433140dad9bda60))
+
 ## [0.2.0](https://github.com/gr8monk3ys/huggingface/compare/v0.1.0...v0.2.0) (2026-09-16)
 
 

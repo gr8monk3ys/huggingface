@@ -73,10 +73,16 @@ def handle_generate(
 
 EXAMPLES = [
     ["Spiral Illusion", "a mystical tree", "", "Intense", "Psychedelic"],
-    ["Impossible Object", "infinite stairs", "", "Medium", "Monochrome"],
+    [
+        "Impossible Object",
+        "geometric shapes",
+        "infinite stairs",
+        "Medium",
+        "Monochrome",
+    ],
     ["Hidden Image", "a hidden face", "", "Intense", "Gold & Black"],
     ["Motion Illusion", "ocean waves", "", "Intense", "Cool"],
-    ["Geometric Pattern", "sacred mandala", "", "Medium", "Neon"],
+    ["Geometric Pattern", "a sacred mandala", "", "Medium", "Neon"],
 ]
 
 with gr.Blocks(title="Optical Illusion Generator", theme=gr.themes.Soft()) as demo:

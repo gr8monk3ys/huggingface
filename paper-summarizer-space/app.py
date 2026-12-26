@@ -230,7 +230,7 @@ def build_interface() -> gr.Blocks:
                 **Limitations**
                 - Scanned PDFs (image-only) are not supported; the PDF must contain selectable text.
                 - Summarization quality depends on the input text quality and structure.
-                - Running on free CPU tier; very long papers may take a minute to process.
+                - Every ~700-word chunk is one Inference API call, so very long papers take longer.
 
                 Built by [Lorenzo Scaturchio](https://huggingface.co/gr8monk3ys).
                 """

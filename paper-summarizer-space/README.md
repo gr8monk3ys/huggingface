@@ -23,7 +23,7 @@ models:
 
 # Paper Summarizer
 
-An AI-powered tool that transforms lengthy academic research papers into structured, digestible summaries. Built with Facebook's BART-Large-CNN model and deployed as a Gradio web application on HuggingFace Spaces.
+An AI-powered tool that transforms lengthy academic research papers into structured, digestible summaries. Built with Facebook's BART-Large-CNN model, called through the HuggingFace Inference API, in a Gradio app on HuggingFace Spaces.
 
 ## Features
 
@@ -48,13 +48,13 @@ An AI-powered tool that transforms lengthy academic research papers into structu
 
 ## Model
 
-This Space uses [`facebook/bart-large-cnn`](https://huggingface.co/facebook/bart-large-cnn), a BART model fine-tuned on the CNN/DailyMail summarization dataset. It runs on the free CPU tier and can process most papers in under a minute.
+This Space uses [`facebook/bart-large-cnn`](https://huggingface.co/facebook/bart-large-cnn), a BART model fine-tuned on the CNN/DailyMail summarization dataset. The model runs on the HuggingFace Inference API, not in the Space, so the Space itself only parses PDFs and needs no GPU.
 
 ## Limitations
 
 - **Scanned PDFs** are not supported -- the PDF must contain selectable text (not images of text).
 - **Summarization quality** depends on the structure and clarity of the input text.
-- **Processing time** may be longer for very large papers due to CPU-only inference.
+- **Processing time** grows with length: each ~700-word chunk is one API call, plus a retry when the model is cold or rate-limited.
 
 ## Tech Stack
 

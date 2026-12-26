@@ -22,7 +22,7 @@ language:
 
 A DistilBERT model fine-tuned to classify academic paper abstracts into arxiv
 subject categories. Given the abstract of a research paper, the model predicts
-which area of computer science or statistics the paper belongs to.
+which area of computer science or mathematics the paper belongs to.
 
 ## Intended Use
 
@@ -40,16 +40,22 @@ acceptance or funding allocation.
 
 ## Labels
 
-| Id | Label    | Description                       |
-|----|----------|-----------------------------------|
-| 0  | cs.AI    | Artificial Intelligence           |
-| 1  | cs.CL    | Computation and Language (NLP)    |
-| 2  | cs.CV    | Computer Vision                   |
-| 3  | cs.LG    | Machine Learning                  |
-| 4  | cs.NE    | Neural and Evolutionary Computing |
-| 5  | cs.RO    | Robotics                          |
-| 6  | math.ST  | Statistics Theory                 |
-| 7  | stat.ML  | Machine Learning (Statistics)     |
+The 11 classes of `ccdv/arxiv-classification`. The checkpoint's `id2label` has the
+order; the training script takes the classes from the dataset itself.
+
+| Label     | Description                       |
+|-----------|-----------------------------------|
+| cs.AI     | Artificial Intelligence           |
+| cs.CE     | Computational Engineering         |
+| cs.CV     | Computer Vision                   |
+| cs.DS     | Data Structures and Algorithms    |
+| cs.IT     | Information Theory                |
+| cs.NE     | Neural and Evolutionary Computing |
+| cs.PL     | Programming Languages             |
+| cs.SY     | Systems and Control               |
+| math.AC   | Commutative Algebra               |
+| math.GR   | Group Theory                      |
+| math.ST   | Statistics Theory                 |
 
 ## Training Procedure
 
@@ -82,7 +88,8 @@ language-understanding performance.
 ### Metrics
 
 The model is evaluated on accuracy, weighted F1, weighted precision, and
-weighted recall. The best checkpoint is selected by weighted F1.
+weighted recall. The published checkpoint was selected by weighted F1; `train.py`
+now selects by macro F1, so a small class counts as much as a large one.
 
 ### Measured results
 
@@ -146,6 +153,9 @@ python train.py \
     --per_device_train_batch_size 16 \
     --push_to_hub
 ```
+
+If `datasets` refuses `ccdv/arxiv-classification` because it ships a loading
+script, read that script and, if you trust it, add `--trust_remote_code`.
 
 ## Limitations
 

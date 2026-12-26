@@ -56,7 +56,7 @@ Default configuration produces **1,920 examples** (80 base examples x 3 variants
 | Epochs | 4 |
 | Batch size | 16 |
 | Learning rate | 2e-5 |
-| LR scheduler | Cosine |
+| LR scheduler | Linear (the published checkpoint used cosine) |
 | Warmup ratio | 0.1 |
 | Weight decay | 0.01 |
 | Optimizer | AdamW |

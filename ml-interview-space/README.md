@@ -53,7 +53,7 @@ combine. Picking nothing in a group means that group is not filtering.
 **Statistics (easy)**
 > Explain the difference between Type I and Type II errors.
 
-**ML Theory (medium)**
+**ML Theory (easy)**
 > Explain the bias-variance tradeoff.
 
 **System Design (hard)**

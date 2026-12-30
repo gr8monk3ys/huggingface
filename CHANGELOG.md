@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.2](https://github.com/gr8monk3ys/huggingface/compare/v0.2.1...v0.2.2) (2026-12-30)
+
+
+### Documentation
+
+* rewrite the README ([#42](https://github.com/gr8monk3ys/huggingface/issues/42)) ([b503025](https://github.com/gr8monk3ys/huggingface/commit/b503025d987bdac4a6bcb6a59afc22ee144f3332))
+
 ## [0.2.1](https://github.com/gr8monk3ys/huggingface/compare/v0.2.0...v0.2.1) (2026-12-26)
 
 
